@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Clock</title>
+    
+    <style>
+        body {
+            background-color: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #ffffff;
+            font-family: sans-serif;
+        }
+
+        #clock {
+            font-size: 4rem;
+            font-weight: bold;
+            padding: 20px;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="clock">00:00:00</div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('clock').textContent = timeString;
+        }
+
+        // Har 1 second baad update karein
+        setInterval(updateClock, 1000);
+        
+        // Pehli baar function call karein
+        updateClock();
+    </script>
+</body>
+</html>
